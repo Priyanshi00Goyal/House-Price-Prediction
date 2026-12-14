@@ -1,84 +1,175 @@
+# 🏡 Haven — House Price Prediction
 
-# House Price Prediction
+**An interactive Machine Learning web application that estimates residential property prices using property characteristics and location-related features.**
 
-A Machine Learning project that predicts residential property prices using property characteristics such as location, BHK, bathrooms, area, furnishing status, and other features.
+<p align="center">
+  <a href="https://house-price-prediction-priyanshi.streamlit.app/"><strong>🚀 Live Demo</strong></a> ·
+  <a href="https://github.com/Priyanshi00Goyal/House-Price-Prediction"><strong>📂 GitHub Repository</strong></a>
+</p>
 
-## Project Overview
+---
 
-The goal is to build and evaluate regression models that estimate house prices in Indian cities.
+## 📌 About the Project
 
-## Dataset
+**Haven** is a Machine Learning project designed to explore how property characteristics can be used to estimate house prices. It uses a tuned Random Forest regression model and a preprocessing pipeline to transform property information into model-ready features.
 
-The dataset includes property information such as:
-- City and locality type
-- Property type and BHK
-- Bathrooms and property area
-- Floor number and property age
-- Furnishing status, parking, and lift availability
-- Distance to metro and city center
+The project combines data preprocessing, regression modelling, model evaluation, and an interactive Streamlit interface into one application.
 
-**Target variable:** `Price_INR_Lakhs`
+Whether you're exploring Machine Learning or experimenting with property data, Haven demonstrates an end-to-end regression workflow.
 
-## Machine Learning Workflow
+## ✨ Key Features
 
-1. Data loading and exploration
-2. Exploratory Data Analysis (EDA)
-3. Missing-value handling and preprocessing
-4. Categorical feature encoding and numerical scaling
-5. Train-test split
-6. Training regression models
-7. Model evaluation using MAE, RMSE, and R²
-8. Hyperparameter tuning
-9. Saving the trained model and generating predictions
+- 🏠 **House Price Estimation** — Generate estimated property prices from user-provided details.
+- 📍 **Location-Aware Inputs** — Incorporates city and locality categories.
+- 🧩 **Property Characteristics** — Uses details such as property type, BHK, bathrooms, area, floor, age, furnishing, parking, and amenities.
+- ⚙️ **Data Preprocessing** — Applies a saved preprocessing pipeline before prediction.
+- 🌲 **Random Forest Regression** — Uses a tuned Random Forest model for price estimation.
+- 📊 **Model Evaluation** — Evaluates regression performance using MAE, RMSE, and R².
+- 🌐 **Interactive Web App** — Access the application directly through Streamlit Community Cloud.
 
-## Models Evaluated
+## 🚀 Live Application
 
-- Linear Regression
-- Decision Tree Regressor
-- Random Forest Regressor
-- Tuned Random Forest Regressor
+**Try Haven here:** [house-price-prediction-priyanshi.streamlit.app](https://house-price-prediction-priyanshi.streamlit.app/)
 
-## Evaluation Metrics
+Enter property details in the application to explore a model-generated price estimate.
 
-- **MAE:** Mean Absolute Error
-- **RMSE:** Root Mean Squared Error
-- **R²:** Coefficient of Determination
+## 📈 Model Performance
 
-Actual model results will be added after verifying the final notebook outputs.
+The tuned Random Forest model achieved the following evaluation results:
 
-## Technologies Used
+| Metric | Result |
+|---|---:|
+| Mean Absolute Error (MAE) | ₹33.051 lakh |
+| Root Mean Squared Error (RMSE) | ₹68.986 lakh |
+| R² Score | 0.785 |
 
-- Python
-- Pandas and NumPy
-- Matplotlib and Seaborn
-- Scikit-learn
-- Jupyter Notebook
-- Joblib
+### What do these metrics mean?
 
-## Project Structure
+- **MAE:** The average absolute difference between actual and predicted prices was approximately ₹33.05 lakh.
+- **RMSE:** Larger prediction errors receive more weight, resulting in an RMSE of approximately ₹68.99 lakh.
+- **R² Score:** The model achieved an R² score of 0.785 on the evaluated dataset, indicating that it explained approximately 78.5% of the target variance in that evaluation.
+
+*These are evaluation results, not a guarantee of prediction accuracy for an individual property. Actual performance depends on the data distribution and the properties being evaluated.*
+
+## 🛠️ Tech Stack
+
+| Technology | Purpose |
+|---|---|
+| Python | Core programming language |
+| Pandas | Data manipulation and analysis |
+| NumPy | Numerical computing |
+| Scikit-learn | Preprocessing, model training, and evaluation |
+| Joblib | Saving and loading trained model artifacts |
+| Streamlit | Interactive web application |
+| Matplotlib & Seaborn | Data visualization and analysis |
+
+## 🧠 Machine Learning Workflow
+
+1. **Data preparation** — Prepare property features and the target price.
+2. **Preprocessing** — Transform numerical and categorical features into a suitable representation.
+3. **Model training** — Train and tune a Random Forest regression model.
+4. **Evaluation** — Measure performance using MAE, RMSE, and R².
+5. **Model persistence** — Save the trained model and preprocessing pipeline.
+6. **Application development** — Build an interactive interface with Streamlit.
+7. **Deployment** — Publish the application using Streamlit Community Cloud.
+
+## 📂 Project Structure
 
 ```text
 House-Price-Prediction/
-├── data/
-├── models/
-├── House_Price_Prediction.ipynb
+│
+├── app.py
 ├── requirements.txt
-├── .gitignore
-└── README.md
+├── README.md
+├── House_Price_Prediction.ipynb
+├── submission.csv
+│
+└── models/
+    ├── house_price_model.pkl
+    ├── preprocessor.pkl
+    ├── final_model_comparison.csv
+    ├── model_comparison.csv
+    └── project_summary.csv
 ```
 
-## How to Run
+## 💻 Run Locally
 
-1. Clone or download this repository.
-2. Install the required dependencies:
+Follow these steps to run Haven on your computer.
 
-   `pip install -r requirements.txt`
+### 1. Clone the repository
 
-3. Open `House_Price_Prediction.ipynb` in Jupyter Notebook.
-4. Run the notebook cells in order.
+```bash
+git clone https://github.com/Priyanshi00Goyal/House-Price-Prediction.git
+cd House-Price-Prediction
+```
 
-## Future Improvements
+### 2. Create a virtual environment (recommended)
 
-- Build an interactive house-price prediction app.
-- Improve model performance through further experimentation.
-- Allow users to enter property details and receive price estimates.
+```bash
+python -m venv .venv
+```
+
+Activate it on Windows:
+
+```bash
+.venv\Scripts\activate
+```
+
+### 3. Install dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### 4. Launch the application
+
+```bash
+streamlit run app.py
+```
+
+The application should open in your browser at the local URL displayed in the terminal.
+
+**Important:** Keep the saved model and preprocessor files in the `models/` directory. The application depends on these artifacts to generate predictions.
+
+## 🎯 Learning Outcomes
+
+Through this project, I explored:
+
+- Building a complete supervised Machine Learning regression workflow.
+- Preparing numerical and categorical features.
+- Training and tuning a Random Forest model.
+- Evaluating predictions with regression metrics.
+- Saving and reusing trained models with Joblib.
+- Building an interactive interface using Streamlit.
+- Managing dependencies and deploying a Python application.
+
+## ⚠️ Limitations
+
+- Predictions are estimates based on the data and features used during model development.
+- The model may not reflect current market prices or every local market condition.
+- Prediction errors can vary substantially between properties.
+- The application is an educational and portfolio project, not a substitute for a professional property valuation.
+
+## 🔮 Future Improvements
+
+- Expand the dataset with more representative, up-to-date property listings.
+- Improve location-level information and market coverage.
+- Evaluate model performance across different cities and property categories.
+- Add clearer prediction uncertainty and error explanations.
+- Further improve the user interface and accessibility.
+
+## 👩‍💻 Author
+
+**Priyanshi Goyal**
+
+B.Tech Computer Science and Engineering | Machine Learning & Software Development
+
+- **GitHub:** [Priyanshi00Goyal](https://github.com/Priyanshi00Goyal/)
+- **LinkedIn:** [Priyanshi Goyal](https://www.linkedin.com/in/priyanshi-goyal-a72b42379/)
+- **LeetCode:** [Priyanshi00](https://leetcode.com/u/Priyanshi00/)
+
+---
+
+⭐ If you find this project interesting, feel free to explore the repository and try the live application.
+
+*Built as a hands-on Machine Learning project to learn, experiment, and build practical applications.*
