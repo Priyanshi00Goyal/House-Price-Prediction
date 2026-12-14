@@ -1,0 +1,24 @@
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Dataset
+data/
+
+# Model artifacts
+models/*.pkl
+!models/house_price_model.pkl
+!models/preprocessor.pkl
+
+# Generated files
+models/test_prediction_errors.csv
+*.log
+
+# Secrets
+.env
